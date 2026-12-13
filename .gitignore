@@ -1,0 +1,15 @@
+.env
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+yolov8n.pt
+app/mobile/.dart_tool/
+app/mobile/build/
+app/mobile/android/.gradle/
+ml/data/
+ml/models/*.joblib
+test-results/
+.idea/
+.tools/
+.local/

@@ -1,0 +1,88 @@
+﻿DANH SÁCH 80 ĐỐI TƯỢNG NHẬN DIỆN - VOCALENS
+Model: YOLOv8n pretrained trên COCO
+
+STT | Nhãn tiếng Anh | Nghĩa tiếng Việt
+
+01. person - người
+02. bicycle - xe đạp
+03. car - ô tô
+04. motorcycle - xe máy
+05. airplane - máy bay
+06. bus - xe buýt
+07. train - tàu hỏa
+08. truck - xe tải
+09. boat - thuyền
+10. traffic light - đèn giao thông
+11. fire hydrant - trụ cứu hỏa
+12. stop sign - biển báo dừng
+13. parking meter - máy tính phí đỗ xe
+14. bench - ghế dài
+15. bird - chim
+16. cat - mèo
+17. dog - chó
+18. horse - ngựa
+19. sheep - cừu
+20. cow - bò
+21. elephant - voi
+22. bear - gấu
+23. zebra - ngựa vằn
+24. giraffe - hươu cao cổ
+25. backpack - ba lô
+26. umbrella - ô, dù
+27. handbag - túi xách
+28. tie - cà vạt
+29. suitcase - va li
+30. frisbee - đĩa ném
+31. skis - ván trượt tuyết
+32. snowboard - ván trượt tuyết
+33. sports ball - quả bóng thể thao
+34. kite - diều
+35. baseball bat - gậy bóng chày
+36. baseball glove - găng tay bóng chày
+37. skateboard - ván trượt
+38. surfboard - ván lướt sóng
+39. tennis racket - vợt quần vợt
+40. bottle - chai
+41. wine glass - ly rượu vang
+42. cup - cốc
+43. fork - nĩa
+44. knife - dao
+45. spoon - thìa
+46. bowl - bát
+47. banana - quả chuối
+48. apple - quả táo
+49. sandwich - bánh mì kẹp
+50. orange - quả cam
+51. broccoli - bông cải xanh
+52. carrot - cà rốt
+53. hot dog - bánh mì xúc xích
+54. pizza - bánh pizza
+55. donut - bánh vòng
+56. cake - bánh ngọt
+57. chair - ghế
+58. couch - ghế sofa
+59. potted plant - cây trồng trong chậu
+60. bed - giường
+61. dining table - bàn ăn
+62. toilet - bồn cầu
+63. tv - ti vi
+64. laptop - máy tính xách tay
+65. mouse - chuột máy tính
+66. remote - điều khiển từ xa
+67. keyboard - bàn phím
+68. cell phone - điện thoại di động
+69. microwave - lò vi sóng
+70. oven - lò nướng
+71. toaster - máy nướng bánh mì
+72. sink - bồn rửa
+73. refrigerator - tủ lạnh
+74. book - sách
+75. clock - đồng hồ
+76. vase - bình hoa
+77. scissors - cái kéo
+78. teddy bear - gấu bông
+79. hair drier - máy sấy tóc
+80. toothbrush - bàn chải đánh răng
+
+Tổng cộng: 80 loại đối tượng.
+Lưu ý: thêm từ trong web admin không tự mở rộng các loại vật thể mà model nhận diện được.

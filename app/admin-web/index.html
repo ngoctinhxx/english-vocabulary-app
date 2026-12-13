@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="VocaLens Admin — quản lý tài khoản, từ vựng và hoạt động học tập">
+  <meta name="theme-color" content="#6254e8">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/vocalens-mark.svg">
+  <title>VocaLens Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginView" class="login-shell">
+    <div class="login-story">
+      <a class="brand brand-light" href="/admin/"><img src="assets/brand/vocalens-mark-light.svg" onerror="this.src='assets/brand/vocalens-mark.svg'" alt="" width="46" height="46"><span><strong>VocaLens</strong><small>ADMIN WORKSPACE</small></span></a>
+      <div class="login-story-content"><span class="pill glass">KHÔNG GIAN DÀNH RIÊNG CHO QUẢN TRỊ</span><h1>Một nơi quản lý.<br>Nhiều hành trình<br>được tiếp nối.</h1><p>Chăm sóc kho từ vựng, quản lý tài khoản và theo dõi hoạt động học tập của VocaLens.</p><div class="story-features"><span>✓ Phân quyền tài khoản</span><span>✓ Dữ liệu học tập tập trung</span><span>✓ Theo dõi hệ thống</span></div></div>
+      <p class="login-story-footer">Nhìn thế giới. Nhớ từ mới.</p>
+    </div>
+    <div class="login-form-area"><div class="login-card">
+      <img class="login-mark" src="assets/brand/vocalens-mark.svg" alt="Logo VocaLens" width="54" height="54">
+      <p class="eyebrow">CHÀO MỪNG TRỞ LẠI</p><h2>Đăng nhập quản trị</h2><p class="muted">Dùng tài khoản admin để vào không gian quản lý.</p>
+      <form id="loginForm">
+        <label for="username">Tên đăng nhập</label><input id="username" autocomplete="username" placeholder="Nhập tài khoản admin" required>
+        <label for="password">Mật khẩu</label><div class="password-field"><input id="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button type="button" id="togglePassword" class="password-toggle" aria-label="Hiện mật khẩu"><img src="assets/icons/lucide/eye.svg" alt=""></button></div>
+        <p id="loginError" class="error" role="alert"></p><button id="loginButton" class="primary wide" type="submit">Đăng nhập quản trị <span>→</span></button>
+      </form>
+      <div class="login-separator"></div><p class="login-note"><img src="assets/icons/lucide/shield-check.svg" alt=""> Chỉ tài khoản có quyền admin mới được truy cập.</p><a class="text-link" href="http://localhost:5000" target="_blank" rel="noopener">Bạn là người học? Mở ứng dụng VocaLens ↗</a>
+    </div></div>
+  </section>
+
+  <div id="appView" class="workspace hidden">
+    <aside id="sidebar" class="sidebar">
+      <a class="brand brand-light" href="#dashboard"><img src="assets/brand/vocalens-mark.svg" alt="" width="40" height="40"><span><strong>VocaLens</strong><small>ADMIN WORKSPACE</small></span></a>
+      <div class="nav-section">KHÔNG GIAN QUẢN LÝ</div>
+      <nav aria-label="Quản trị">
+        <button class="nav-item active" data-page="dashboard"><img src="assets/icons/lucide/house.svg" alt=""><span>Tổng quan</span></button>
+        <button class="nav-item" data-page="users"><img src="assets/icons/lucide/user-round.svg" alt=""><span>Người dùng</span><span id="navUserCount" class="nav-count">—</span></button>
+        <button class="nav-item" data-page="vocabularies"><img src="assets/icons/lucide/book-open.svg" alt=""><span>Kho từ vựng</span></button>
+        <button class="nav-item" data-page="quizimages"><img src="assets/icons/lucide/images.svg" alt=""><span>Ảnh trắc nghiệm</span></button>
+        <div class="nav-section">HOẠT ĐỘNG & HỆ THỐNG</div>
+        <button class="nav-item" data-page="quizzes"><img src="assets/icons/lucide/layers.svg" alt=""><span>Lịch sử ôn tập</span></button>
+        <button class="nav-item" data-page="recognitions"><img src="assets/icons/lucide/scan-line.svg" alt=""><span>Lịch sử nhận diện</span></button>
+        <button class="nav-item" data-page="system"><img src="assets/icons/lucide/shield-check.svg" alt=""><span>Trạng thái hệ thống</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="role-note"><img src="assets/icons/lucide/lock-keyhole.svg" alt=""><strong>Quyền quản trị viên</strong><p>Bạn đang quản lý dữ liệu toàn hệ thống.</p></div><a class="nav-item" href="http://localhost:5000" target="_blank" rel="noopener"><img src="assets/icons/lucide/graduation-cap.svg" alt=""><span>Ứng dụng người học ↗</span></a><button id="logoutButton" class="nav-item"><img src="assets/icons/lucide/log-out.svg" alt=""><span>Đăng xuất</span></button></div>
+    </aside>
+    <div class="workspace-main">
+      <div class="topbar"><div class="topbar-left"><button id="menuButton" class="icon-button mobile-menu" aria-label="Mở menu" aria-expanded="false">☰</button><span class="breadcrumb">VocaLens <span>/</span> <strong id="breadcrumbPage">Tổng quan</strong></span></div><div class="admin-chip"><span id="adminInitial" class="avatar">A</span><span><strong id="adminName">Quản trị viên</strong><small>Quản trị hệ thống</small></span><span class="pill purple">ADMIN</span></div></div>
+      <main class="main">
+        <header class="page-header"><div><p id="pageEyebrow" class="eyebrow">DỮ LIỆU TOÀN HỆ THỐNG</p><h1 id="pageTitle">Tổng quan hệ thống</h1><p id="pageSubtitle" class="muted">Theo dõi người học, nội dung và hoạt động tại một nơi.</p></div><button id="refreshButton" class="secondary"><img src="assets/icons/lucide/rotate-ccw.svg" alt=""> Làm mới</button></header>
+        <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+        <div id="pageLoading" class="loading-line hidden" role="status" aria-label="Đang tải dữ liệu"></div>
+
+        <section id="dashboardPage" class="page">
+          <div id="statGrid" class="stat-grid"></div>
+          <div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><p class="eyebrow">NHỊP HỌC TẬP</p><h2>Hoạt động 7 ngày gần nhất</h2></div><span class="chart-legend"><i></i> Ôn tập <i></i> Nhận diện</span></div><div id="activityChart" class="activity-chart"></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">TRẠNG THÁI TRỰC TIẾP</p><h2>Hệ thống của bạn</h2></div></div><div id="dashboardHealth" class="service-list"></div><button class="text-button" data-go="system">Xem chi tiết hệ thống →</button></article></div>
+          <div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><p class="eyebrow">CỘNG ĐỒNG</p><h2>Tài khoản mới gần đây</h2></div><button class="text-button" data-go="users">Tất cả →</button></div><div id="recentUsers" class="recent-list"></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">ÔN TẬP</p><h2>Kết quả gần đây</h2></div><button class="text-button" data-go="quizzes">Lịch sử →</button></div><div id="recentQuizzes" class="recent-list"></div></article></div>
+        </section>
+
+        <section id="usersPage" class="page hidden">
+          <div class="collection-banner"><div><span class="pill purple">QUẢN LÝ TÀI KHOẢN</span><h2>Đúng người. Đúng quyền.</h2><p>Tạo tài khoản, phân quyền và kiểm soát quyền truy cập của người học.</p></div><button id="addUser" class="primary"><img src="assets/icons/lucide/user-round.svg" alt=""> Tạo tài khoản</button></div>
+          <div class="toolbar"><div class="search"><img src="assets/icons/lucide/search.svg" alt=""><input id="userSearch" aria-label="Tìm tài khoản" placeholder="Tìm họ tên hoặc tên đăng nhập"></div><select id="userRoleFilter" aria-label="Lọc vai trò"><option value="">Tất cả vai trò</option><option value="user">Người học</option><option value="admin">Quản trị viên</option></select><select id="userStatusFilter" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="blocked">Đã khóa</option></select></div>
+          <div class="table-panel"><table><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Trạng thái</th><th>Hoạt động học tập</th><th>Ngày tạo</th><th class="align-right">Thao tác</th></tr></thead><tbody id="userRows"></tbody></table><div id="usersPager" class="pager"></div></div>
+        </section>
+
+        <section id="vocabulariesPage" class="page hidden">
+          <div class="toolbar"><div class="search"><img src="assets/icons/lucide/search.svg" alt=""><input id="vocabularySearch" aria-label="Tìm từ vựng" placeholder="Tìm từ, nghĩa tiếng Việt hoặc nhãn"></div><select id="categoryFilter" aria-label="Lọc danh mục"><option value="">Tất cả danh mục</option></select><button id="addVocabulary" class="primary"><img src="assets/icons/lucide/book-open.svg" alt=""> Thêm từ vựng</button></div>
+          <div class="table-panel"><table><thead><tr><th>Từ vựng</th><th>Nhãn nhận diện</th><th>Nghĩa tiếng Việt</th><th>Danh mục</th><th class="align-right">Thao tác</th></tr></thead><tbody id="vocabularyRows"></tbody></table><div id="vocabulariesPager" class="pager"></div></div>
+        </section>
+
+        <section id="quizimagesPage" class="page hidden">
+          <div class="collection-banner"><div><span class="pill purple">5–10 ẢNH · A/B/C</span><h2>Ngân hàng ảnh dùng chung</h2><p id="quizImageBankStatus">Đang kiểm tra số câu hợp lệ…</p></div><button id="addQuizImage" class="primary"><img src="assets/icons/lucide/image-plus.svg" alt=""> Thêm ảnh</button></div>
+          <div class="toolbar"><div class="search"><img src="assets/icons/lucide/search.svg" alt=""><input id="quizImageSearch" aria-label="Tìm ảnh trắc nghiệm" placeholder="Tìm theo từ tiếng Anh hoặc nghĩa tiếng Việt"></div><select id="quizImageStatus" aria-label="Lọc trạng thái ảnh"><option value="">Tất cả ảnh</option><option value="active">Đang sử dụng</option><option value="disabled">Tạm ngưng</option></select></div>
+          <div class="table-panel"><table><thead><tr><th>Ảnh</th><th>Đáp án đúng</th><th>Nguồn</th><th>Trạng thái</th><th class="align-right">Thao tác</th></tr></thead><tbody id="quizImageRows"></tbody></table><div id="quizimagesPager" class="pager"></div></div>
+        </section>
+
+        <section id="quizzesPage" class="page hidden">
+          <div class="toolbar"><div class="search"><img src="assets/icons/lucide/search.svg" alt=""><input id="quizSearch" aria-label="Tìm lượt ôn tập" placeholder="Tìm theo người học"></div><select id="quizModeFilter" aria-label="Lọc loại bài"><option value="">Tất cả loại bài</option><option value="saved_words">Ôn từ đã lưu</option><option value="random_images">Ảnh A/B/C</option></select><select id="quizResultFilter" aria-label="Lọc kết quả ôn"><option value="">Tất cả kết quả</option><option value="perfect">Đúng toàn bộ</option><option value="review">Cần ôn thêm</option></select></div>
+          <div class="table-panel"><table><thead><tr><th>Người học</th><th>Kết quả</th><th>Tỷ lệ đúng</th><th>Thời gian</th><th class="align-right">Chi tiết</th></tr></thead><tbody id="quizRows"></tbody></table><div id="quizzesPager" class="pager"></div></div>
+        </section>
+
+        <section id="recognitionsPage" class="page hidden">
+          <div class="toolbar"><div class="search"><img src="assets/icons/lucide/search.svg" alt=""><input id="recognitionSearch" aria-label="Tìm nhận diện" placeholder="Tìm người học hoặc nhãn vật thể"></div><select id="recognitionResultFilter" aria-label="Lọc nhận diện"><option value="">Tất cả kết quả</option><option value="found">Có vật thể</option><option value="empty">Không tìm thấy vật thể</option></select></div>
+          <div class="table-panel"><table><thead><tr><th>Người học</th><th>Kết quả nhận diện</th><th>Độ tin cậy cao nhất</th><th>Thời gian</th><th class="align-right">Chi tiết</th></tr></thead><tbody id="recognitionRows"></tbody></table><div id="recognitionsPager" class="pager"></div></div>
+        </section>
+
+        <section id="systemPage" class="page hidden"><div id="systemCards" class="system-grid"></div><article class="panel"><p class="eyebrow">THÔNG TIN PHIÊN QUẢN TRỊ</p><h2>Kết nối & quyền truy cập</h2><dl class="info-list"><div><dt>Trang quản trị</dt><dd id="adminAddress"></dd></div><div><dt>Kiểm tra gần nhất</dt><dd id="lastHealthCheck">—</dd></div><div><dt>Thời gian API hoạt động</dt><dd id="apiUptime">—</dd></div><div><dt>Phân quyền</dt><dd>API kiểm tra vai trò admin trên từng yêu cầu.</dd></div></dl></article></section>
+        <footer class="footer">VocaLens Admin <span>·</span> Không gian quản lý dành riêng cho quản trị viên</footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="userDialog"><form id="userForm"><div class="dialog-head"><div><p class="eyebrow">TÀI KHOẢN</p><h2 id="userDialogTitle">Tạo tài khoản</h2></div><button type="button" class="icon-button" data-close="userDialog" aria-label="Đóng">×</button></div><input id="userId" type="hidden"><div class="form-grid"><label>Họ và tên *<input id="userFullName" maxlength="100" required></label><label>Tên đăng nhập *<input id="userUsername" minlength="3" maxlength="40" pattern="[A-Za-z0-9._-]+" autocomplete="off" required></label><label id="newUserPasswordField" class="full">Mật khẩu ban đầu *<input id="userPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label><label>Vai trò<select id="userRole"><option value="user">Người học</option><option value="admin">Quản trị viên</option></select></label><label>Trạng thái<select id="userActive"><option value="true">Đang hoạt động</option><option value="false">Đã khóa</option></select></label></div><p class="helper">Quản trị viên có thể xem và quản lý dữ liệu toàn hệ thống. Bạn không thể tự khóa hoặc hạ quyền tài khoản đang đăng nhập.</p><p id="userFormError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-close="userDialog">Hủy</button><button id="saveUserButton" type="submit" class="primary">Lưu tài khoản</button></div></form></dialog>
+
+  <dialog id="passwordDialog"><form id="passwordForm"><div class="dialog-head"><div><p class="eyebrow">BẢO MẬT TÀI KHOẢN</p><h2>Đặt lại mật khẩu</h2></div><button type="button" class="icon-button" data-close="passwordDialog" aria-label="Đóng">×</button></div><p id="passwordTarget" class="muted"></p><input id="passwordUserId" type="hidden"><label>Mật khẩu mới<input id="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label><label>Xác nhận mật khẩu<input id="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label><p class="helper">Các phiên đăng nhập cũ của tài khoản này sẽ kết thúc sau khi đổi mật khẩu.</p><p id="passwordFormError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-close="passwordDialog">Hủy</button><button id="resetPasswordButton" type="submit" class="primary">Đổi mật khẩu</button></div></form></dialog>
+
+  <dialog id="vocabularyDialog"><form id="vocabularyForm"><div class="dialog-head"><div><p class="eyebrow">KHO TỪ VỰNG</p><h2 id="dialogTitle">Thêm từ vựng</h2></div><button type="button" class="icon-button" data-close="vocabularyDialog" aria-label="Đóng">×</button></div><input id="vocabularyId" type="hidden"><div class="form-grid"><label>Từ tiếng Anh *<input id="word" required></label><label>Nhãn nhận diện *<input id="label" required></label><label>Nghĩa tiếng Việt *<input id="meaning" required></label><label>Phiên âm IPA<input id="pronunciation"></label><label class="full">Danh mục<input id="category" placeholder="food, animal, furniture..."></label><label class="full">Câu ví dụ tiếng Anh<input id="exampleEn"></label><label class="full">Dịch câu ví dụ<input id="exampleVi"></label></div><p class="helper">Nhãn cần khớp nhãn mô hình để tra từ khi nhận diện. Từ đã có lịch sử học sẽ được bảo vệ khỏi thao tác xóa.</p><p id="vocabularyFormError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-close="vocabularyDialog">Hủy</button><button id="saveVocabularyButton" type="submit" class="primary">Lưu từ vựng</button></div></form></dialog>
+
+  <dialog id="detailDialog" class="detail-dialog"><div class="dialog-content"><div class="dialog-head"><div><p id="detailEyebrow" class="eyebrow">CHI TIẾT</p><h2 id="detailTitle">Thông tin</h2></div><button type="button" class="icon-button" data-close="detailDialog" aria-label="Đóng">×</button></div><div id="detailBody"></div><div class="dialog-actions"><button type="button" class="secondary" data-close="detailDialog">Đóng</button></div></div></dialog>
+  <dialog id="confirmDialog"><form id="confirmForm"><div class="dialog-head"><h2 id="confirmTitle">Xác nhận thao tác</h2><button type="button" class="icon-button" data-close="confirmDialog" aria-label="Đóng">×</button></div><p id="confirmMessage" class="muted"></p><p id="confirmError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-close="confirmDialog">Hủy</button><button id="confirmButton" type="submit" class="danger-button">Xác nhận</button></div></form></dialog>
+  <dialog id="quizImageDialog"><form id="quizImageForm"><div class="dialog-head"><div><p class="eyebrow">ẢNH KIỂM TRA</p><h2>Thêm ảnh trắc nghiệm</h2></div><button type="button" class="icon-button" data-close="quizImageDialog" aria-label="Đóng">×</button></div><label>Ảnh JPG hoặc PNG, tối đa 5 MB<input id="quizImageFile" type="file" accept="image/jpeg,image/png" required></label><img id="quizImagePreview" class="quiz-image-preview hidden" alt="Xem trước ảnh"><label>Từ vựng là đáp án đúng<select id="quizImageVocabulary" required></select></label><p class="helper">Ảnh sẽ được dùng chung trong bài kiểm tra. Chọn ảnh có vật thể rõ ràng và từ vựng đúng với vật thể; hệ thống đánh dấu khung nếu tìm thấy nhãn tương ứng.</p><p id="quizImageFormError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-close="quizImageDialog">Hủy</button><button id="saveQuizImageButton" type="submit" class="primary">Thêm vào ngân hàng</button></div></form></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

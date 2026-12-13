@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Flutter Android", "type": "dart", "request": "launch", "cwd": "${workspaceFolder}/app/mobile", "program": "lib/main.dart"},
+    {"name": "Backend", "type": "node", "request": "launch", "cwd": "${workspaceFolder}/backend", "program": "${workspaceFolder}/backend/src/server.js", "envFile": "${workspaceFolder}/backend/.env"},
+    {"name": "YOLOv8 FastAPI", "type": "debugpy", "request": "launch", "module": "uvicorn", "cwd": "${workspaceFolder}/ai", "args": ["main:app", "--host", "127.0.0.1", "--port", "8000"]}
+  ]
+}
